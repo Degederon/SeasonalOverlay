@@ -8,7 +8,7 @@
  * pointer-events: none, so every tap still reaches your cards.
  */
 (() => {
-  const VERSION = "1.2.0";
+  const VERSION = "1.2.1";
   if (window.__seasonalOverlayLoaded) return; // loaded twice (resource + module): run once
   window.__seasonalOverlayLoaded = VERSION;
   const TAU = Math.PI * 2;

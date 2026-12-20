@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+- Ready for the Home Assistant Marketplace and the HACS default list: the integration now lists its owner and its category, and every change is checked automatically by the HACS and Home Assistant validators.
+- The README has one-click install buttons and a Comments and feedback section.
+
 ## 1.2.0
 - Move the mouse into a corner and the decorations there fade away, so the sidebar menu and other buttons underneath are easy to see. They come back when the mouse leaves. A soft clear spot also follows the mouse anywhere on screen. Touch screens are unaffected. Turn it off on a card with `hover_fade: false`.
 - Troubleshooting now explains how to turn animations back on when only the border shows.
