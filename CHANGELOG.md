@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.2.1
+- The decorations now also show on the new **Overview** that Home Assistant 2026.12 and later opens on new installs. Before, they only appeared once you had opened a regular dashboard.
 - Ready for the Home Assistant Marketplace and the HACS default list: the integration now lists its owner and its category, and every change is checked automatically by the HACS and Home Assistant validators.
 - The README has one-click install buttons and a Comments and feedback section.
 

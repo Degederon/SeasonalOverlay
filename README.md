@@ -9,11 +9,18 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.2.0-6E56CF.svg)](https://github.com/Degederon/SeasonalOverlay/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.1-6E56CF.svg)](https://github.com/Degederon/SeasonalOverlay/blob/main/CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English%20%7C%20Deutsch%20%7C%20Espa%C3%B1ol%20%7C%20Fran%C3%A7ais-2E9E6B.svg)](#languages)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Degederon/SeasonalOverlay/blob/main/LICENSE)
 
+<p>
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=SeasonalOverlay&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and open this repository in HACS."></a>
+  <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=seasonal_overlay"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Open your Home Assistant instance and start setting up Seasonal Overlay."></a>
+</p>
+
 </div>
+
+Created by Degederon as a concept dashboard decoration application. Be sure to post your [comments and feedback](https://github.com/Degederon/SeasonalOverlay/issues)!
 
 Beautiful design and ease of use. https://github.com/Degederon/SeasonalOverlay
 
@@ -41,7 +48,8 @@ Seasonal Overlay decorates your dashboards for the time of year: a border of sno
 - [Moving from the hand-installed version](#moving-from-the-hand-installed-version)
 - [Languages](#languages)
 - [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
+- [Comments and feedback](#comments-and-feedback)
+- [Privacy](#privacy)
 - [License](#license)
 
 ## Features
@@ -120,6 +128,8 @@ Seasonal Overlay installs as an **integration**: a small add-on that delivers th
 
 **Using HACS (earlier versions)**
 
+One click: [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=SeasonalOverlay&category=integration). Select **Download**, then go to step 5. Or step by step:
+
 1. Open **HACS**, select the menu (⋮) in the top right, and choose **Custom repositories**.
 2. Paste `https://github.com/Degederon/SeasonalOverlay` into **Repository**.
 3. Set **Type** (or **Category**) to **Integration**, then select **Add**.
@@ -141,6 +151,10 @@ Installing downloads the files; adding the integration switches it on.
 1. Go to **Settings → Devices & services**.
 2. Select **+ Add integration** (bottom right).
 3. Search for **Seasonal Overlay**, select it, then select **Submit**.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Degederon/SeasonalOverlay/main/docs/images/setup/setup-screen.png" alt="The Seasonal Overlay setup screen with its Submit button" width="70%">
+</p>
 
 To check it worked: **Seasonal Overlay** is listed on the **Devices & services** page, with its icon, and has one device with six controls.
 
@@ -181,6 +195,10 @@ The device remembers this. Use `?seasonal_overlay=on` to turn it back on.
 When it rains outside, Rainy day replaces the seasonal theme; when it snows, Winter does. Holiday themes stay as they are.
 
 ## The controls
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Degederon/SeasonalOverlay/main/docs/images/setup/device-controls.png" alt="The Seasonal Overlay device page in Home Assistant, with the on/off switch, density slider, mode and theme lists, Follow the weather and Space for the header" width="85%">
+</p>
 
 | Entity | What it does |
 |---|---|
@@ -358,10 +376,23 @@ To change it, select your name at the bottom of the sidebar and set **Language**
 | Decorations cover the sidebar menu | Move the mouse toward that corner: the decorations there fade away until the mouse leaves. |
 | The pictures or text on the Marketplace page are out of date | Open **Seasonal Overlay** in the Marketplace, open the **⋮** menu and choose **Update information**. |
 
-## Contributing
+## Comments and feedback
+
+Seasonal Overlay is a concept app, and your comments shape what comes next: new themes, new holidays, anything that looks off on your dashboard. Post them on the [Issues page](https://github.com/Degederon/SeasonalOverlay/issues):
+
+1. Go to the [Issues page](https://github.com/Degederon/SeasonalOverlay/issues) (you need a free GitHub account).
+2. Select **New issue**.
+3. Give it a short title, describe what you saw or would like, and select **Create**.
 
 Bug reports and ideas are welcome. When reporting a problem, include your Home Assistant version, your browser or app, the theme and mode you're using, and any red lines from the browser console.
 
+## Privacy
+
+- Everything runs inside your own Home Assistant and in your browser. Seasonal Overlay makes no internet requests, has no account, and sends no data or statistics anywhere.
+- Its settings are the six controls on its device, stored by Home Assistant like any other entity.
+- **Follow the weather** reads the `weather` entity you choose in your own Home Assistant. It doesn't contact a weather service itself.
+- The `?seasonal_overlay=off` choice is remembered only in that device's browser.
+
 ## License
 
-Released under the [MIT License](https://github.com/Degederon/SeasonalOverlay/blob/main/LICENSE).
+[MIT](LICENSE) © 2026 Degederon

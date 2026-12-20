@@ -51,13 +51,16 @@ async def _async_register_frontend(hass: HomeAssistant) -> None:
     """Serve the overlay and make sure dashboards load the current version of it.
 
     It is added to Settings > Dashboards > Resources (and kept on the current
-    version after updates). If that isn't possible, for example with dashboards
-    in YAML mode, it is injected into every page instead.
+    version after updates), and it is also loaded with every page. Dashboard
+    resources only load on regular dashboards, so without this the overlay
+    would be missing from the Overview that Home Assistant 2026.12 and later
+    shows on new installs, and from dashboards in YAML mode. The script only
+    runs once even when both load it.
     """
     if hass.data.get(DATA_FRONTEND):
         return
     script = Path(__file__).parent / "frontend" / CARD_FILE
     await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, str(script), False)])
-    if not await async_ensure_resource(hass):
-        add_extra_js_url(hass, resource_url())
+    await async_ensure_resource(hass)
+    add_extra_js_url(hass, resource_url())
     hass.data[DATA_FRONTEND] = True
