@@ -1,9 +1,30 @@
 # Changelog
 
 ## 1.2.1
-- The decorations now also show on the new **Overview** that Home Assistant 2026.12 and later opens on new installs. Before, they only appeared once you had opened a regular dashboard.
-- Ready for the Home Assistant Marketplace and the HACS default list: the integration now lists its owner and its category, and every change is checked automatically by the HACS and Home Assistant validators.
-- The README has one-click install buttons and a Comments and feedback section.
+
+A maintenance release that gets Seasonal Overlay ready for the Home Assistant Marketplace and the HACS default list, and fixes the decorations missing on the new Overview page. Nothing was removed, and your settings carry over.
+
+#### 🐛 Fixed
+- **The decorations now show on the new Overview.** On new installs, Home Assistant 2026.12 and later opens on a new Overview page that doesn't load dashboard resources. Before, the overlay appeared only after you had opened a regular dashboard. It now loads with every page, so it's there from the start. This also covers dashboards in YAML mode. The script still runs only once, even when it's loaded both ways.
+
+#### ✨ Improved
+- **Easier to install.** The README now starts with searching for **Seasonal Overlay** in the Marketplace or HACS, with one-click **Open in HACS** and **Add integration** buttons. Adding it by link is kept as a fallback.
+- **New screenshots** of the setup screen and the device controls.
+- **New README sections:**
+  - **Comments and feedback:** how to post ideas and bug reports on the Issues page.
+  - **Privacy:** Seasonal Overlay makes no internet requests, has no account, and sends no data anywhere. Follow the weather reads only the weather entity you pick in your own Home Assistant.
+
+#### 🔧 Under the hood
+- The integration now lists its code owner (`@Degederon`) and its category (`helpers`) in `manifest.json`.
+- Every change is now checked automatically by the official **HACS** and **hassfest** validators, on every push and pull request, once a week, and on demand.
+
+#### ✅ Tested
+- On a real Home Assistant **2026.12.3** install:
+  - the setup screen and the options screen
+  - all six controls (on/off, theme, mode, density, Follow the weather, Space for the header)
+  - theme changes and turning it off
+  - a sections dashboard, where the card leaves no blank space
+- With the weather service unreachable at startup: the overlay still loads, even with Follow the weather on.
 
 ## 1.2.0
 - Move the mouse into a corner and the decorations there fade away, so the sidebar menu and other buttons underneath are easy to see. They come back when the mouse leaves. A soft clear spot also follows the mouse anywhere on screen. Touch screens are unaffected. Turn it off on a card with `hover_fade: false`.
