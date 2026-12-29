@@ -4,7 +4,7 @@ from __future__ import annotations
 
 DOMAIN = "seasonal_overlay"
 NAME = "Seasonal Overlay"
-VERSION = "1.2.1"
+VERSION = "1.2.2"
 MANUFACTURER = "Degederon"
 
 CARD_FILE = "seasonal-overlay.js"

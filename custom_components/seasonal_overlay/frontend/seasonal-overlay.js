@@ -8,7 +8,7 @@
  * pointer-events: none, so every tap still reaches your cards.
  */
 (() => {
-  const VERSION = "1.2.1";
+  const VERSION = "1.2.2";
   if (window.__seasonalOverlayLoaded) return; // loaded twice (resource + module): run once
   window.__seasonalOverlayLoaded = VERSION;
   const TAU = Math.PI * 2;
@@ -777,7 +777,10 @@
       themes: { winter: "Hiver", holiday: "Guirlandes lumineuses", fall: "Automne", halloween: "Halloween", valentine: "Saint-Valentin", spring: "Printemps",
         summer_day: "\u00c9t\u00e9", summer_night: "Nuit d'\u00e9t\u00e9", july4: "4 juillet", newyear: "Nouvel An", rain: "Jour de pluie" } },
   };
-  const labelsFor = (lang) => LABELS[String(lang || "en").slice(0, 2).toLowerCase()] || LABELS.en;
+  const labelsFor = (lang) => {
+    const code = String(lang || "en").slice(0, 2).toLowerCase();
+    return Object.prototype.hasOwnProperty.call(LABELS, code) ? LABELS[code] : LABELS.en;
+  };
 
   const HOLIDAY_THEMES = new Set(["holiday", "halloween", "valentine", "july4", "newyear"]);
 
@@ -807,7 +810,14 @@
     newyear: "newyear", newyears: "newyear", newyearseve: "newyear", newyearsday: "newyear",
     rain: "rain", rainy: "rain", rainyday: "rain",
   };
-  const normalizeTheme = (v) => (v == null ? null : ALIASES[String(v).toLowerCase().replace(/[^a-z0-9]/g, "")] || null);
+  // Only the app's own names count, never anything inherited from Object (such as "constructor").
+  const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+  const isTheme = (v) => typeof v === "string" && own(THEMES, v);
+  const normalizeTheme = (v) => {
+    if (v == null) return null;
+    const key = String(v).toLowerCase().replace(/[^a-z0-9]/g, "");
+    return own(ALIASES, key) ? ALIASES[key] : null;
+  };
   const normalizeMode = (v) => {
     const s = String(v || "").toLowerCase();
     if (s.startsWith("border")) return "border";
@@ -823,7 +833,7 @@
     for (const e of list) {
       const f = toNum(e.from), t = toNum(e.to);
       const hit = f <= t ? md >= f && md <= t : md >= f || md <= t;
-      if (hit) return normalizeTheme(e.theme) || e.theme;
+      if (hit) return normalizeTheme(e.theme) || "off";
     }
     return "off";
   }
@@ -975,7 +985,7 @@
     step(dt, reduced, rdt = dt) {
       const { ctx: c, S } = this;
       S.t += dt;
-      if (!THEMES[this.theme]) { // idle: clear once, then do nothing
+      if (!isTheme(this.theme)) { // idle: clear once, then do nothing
         if (!this._blank) { c.clearRect(0, 0, S.W, S.H); this._blank = true; }
         return;
       }
@@ -1041,6 +1051,9 @@
     if (config.theme && !normalizeTheme(config.theme)) throw new Error(`Unknown theme "${config.theme}". Try one of: auto, ${Object.keys(THEMES).join(", ")}, summer, off`);
     if (config.mode && !normalizeMode(config.mode)) throw new Error('mode must be "border", "falling" or "both"');
     if (config.schedule && !Array.isArray(config.schedule)) throw new Error("schedule must be a list of { from, to, theme }");
+    for (const e of config.schedule || []) {
+      if (!e || typeof e !== "object" || !normalizeTheme(e.theme)) throw new Error("Each schedule entry needs a known theme, like { from: \"12-01\", to: \"12-31\", theme: \"holiday\" }");
+    }
   }
 
   class Controller {
@@ -1075,7 +1088,7 @@
       const mode = normalizeMode(this.state(c.mode_entity)) || normalizeMode(c.mode) || "both";
       const d = Number(this.state(c.density_entity));
       const density = c.density_entity && Number.isFinite(d) ? d : c.density;
-      return { theme: THEMES[theme] ? theme : "off", mode, density };
+      return { theme: isTheme(theme) ? theme : "off", mode, density };
     }
     apply(force) {
       if (!this.started || engine.active() !== this) return;
@@ -1127,7 +1140,7 @@
       const show = this._ctl.config.show_badge || this._edit;
       const r = this._ctl.current || this._ctl.resolve();
       const t = labelsFor(this._hass?.locale?.language || this._hass?.language);
-      const label = THEMES[r.theme] ? `${t.themes[r.theme]} \u00b7 ${t.modes[r.mode]}` : t.off;
+      const label = isTheme(r.theme) ? `${t.themes[r.theme]} \u00b7 ${t.modes[r.mode]}` : t.off;
       this.shadowRoot.innerHTML = show
         ? `<style>
              :host{display:block}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2
+
+#### 🛡️ Hardened
+- Theme names are now matched only against Seasonal Overlay's own list. A custom `schedule` entry with a name such as `toString` used to slip through and could break the drawing, with odd text on the badge. Each schedule entry's theme is now checked when the card is set up, with a clear message if it isn't a known theme.
+- The language lookup for the card badge uses the same safe matching.
+
 ## 1.2.1
 
 A maintenance release that gets Seasonal Overlay ready for the Home Assistant Marketplace and the HACS default list, and fixes the decorations missing on the new Overview page. Nothing was removed, and your settings carry over.
