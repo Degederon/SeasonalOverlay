@@ -120,21 +120,23 @@ Seasonal Overlay installs as an **integration**: a small add-on that delivers th
 
 1. Go to **Settings → Marketplace**.
 2. The first time, read the community-content warning and confirm.
-3. Choose **Add via link**.
-4. Paste `https://github.com/Degederon/SeasonalOverlay` into **GitHub link**.
-5. Set **Type** to **Integration**, then select **Add**.
-6. Open **Seasonal Overlay** and select **Install**.
-7. Restart Home Assistant: go to **Settings → System**, select the power icon in the top right, then **Restart Home Assistant**.
+3. Search for **Seasonal Overlay**, open it and select **Install**.
+4. Restart Home Assistant: go to **Settings → System**, select the power icon in the top right, then **Restart Home Assistant**.
 
 **Using HACS (earlier versions)**
 
-One click: [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=SeasonalOverlay&category=integration). Select **Download**, then go to step 5. Or step by step:
+1. Open **HACS** and search for **Seasonal Overlay**. Or use the button: [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=SeasonalOverlay&category=integration)
+2. Open **Seasonal Overlay** and select **Download**.
+3. Restart Home Assistant, as above.
 
-1. Open **HACS**, select the menu (⋮) in the top right, and choose **Custom repositories**.
-2. Paste `https://github.com/Degederon/SeasonalOverlay` into **Repository**.
-3. Set **Type** (or **Category**) to **Integration**, then select **Add**.
-4. Close the dialog, search HACS for **Seasonal Overlay**, open it and select **Download**.
-5. Restart Home Assistant, as above.
+<details>
+<summary><b>Seasonal Overlay doesn't show up in the search?</b> Add it by its link instead.</summary>
+
+In the **Marketplace**: choose **Add via link**, paste `https://github.com/Degederon/SeasonalOverlay` into **GitHub link**, set **Type** to **Integration** and select **Add**. Then open **Seasonal Overlay** and select **Install**.
+
+In **HACS**: select the menu (⋮) in the top right and choose **Custom repositories**. Paste `https://github.com/Degederon/SeasonalOverlay` into **Repository**, set **Type** (or **Category**) to **Integration** and select **Add**. Close the dialog, then search again.
+
+</details>
 
 **Manual installation**
 
