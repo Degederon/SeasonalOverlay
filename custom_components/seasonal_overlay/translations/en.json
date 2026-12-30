@@ -63,5 +63,11 @@
         "name": "Space for the header"
       }
     }
+  },
+  "issues": {
+    "legacy_resource": {
+      "title": "Remove the old Seasonal Overlay resource",
+      "description": "A copy of Seasonal Overlay that was added by hand is still listed in your dashboard resources: {urls}\n\nThe integration now loads its own copy of {file}, so you can remove the old entry. Seasonal Overlay doesn't remove it for you, because you added it yourself.\n\n1. Go to **Settings → Dashboards**.\n2. Select the menu (⋮) in the top right, then **Resources**.\n3. Select the old entry, then **Delete**.\n\nThis message goes away the next time Home Assistant starts."
+    }
   }
 }

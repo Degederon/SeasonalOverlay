@@ -63,5 +63,11 @@
         "name": "Espacio para el encabezado"
       }
     }
+  },
+  "issues": {
+    "legacy_resource": {
+      "title": "Quita el recurso antiguo de Seasonal Overlay",
+      "description": "Una copia de Seasonal Overlay añadida a mano sigue en los recursos de tus paneles: {urls}\n\nLa integración ahora carga su propia copia de {file}, así que puedes quitar la entrada antigua. Seasonal Overlay no la quita por ti, porque la añadiste tú.\n\n1. Ve a **Ajustes → Paneles**.\n2. Elige el menú (⋮) arriba a la derecha y luego **Recursos**.\n3. Elige la entrada antigua y luego **Eliminar**.\n\nEste mensaje desaparece la próxima vez que se inicie Home Assistant."
+    }
   }
 }

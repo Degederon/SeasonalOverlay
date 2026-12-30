@@ -8,7 +8,7 @@
  * pointer-events: none, so every tap still reaches your cards.
  */
 (() => {
-  const VERSION = "1.2.2";
+  const VERSION = "1.2.3";
   if (window.__seasonalOverlayLoaded) return; // loaded twice (resource + module): run once
   window.__seasonalOverlayLoaded = VERSION;
   const TAU = Math.PI * 2;
@@ -810,6 +810,11 @@
     newyear: "newyear", newyears: "newyear", newyearseve: "newyear", newyearsday: "newyear",
     rain: "rain", rainy: "rain", rainyday: "rain",
   };
+  // A setting that's a real number keeps its value, 0 included; anything else gets the default.
+  const finiteOr = (v, fallback) => {
+    const n = v === null || v === undefined || v === "" ? NaN : Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  };
   // Only the app's own names count, never anything inherited from Object (such as "constructor").
   const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
   const isTheme = (v) => typeof v === "string" && own(THEMES, v);
@@ -903,7 +908,7 @@
     configure(o) {
       const themeChanged = o.theme !== this.theme;
       Object.assign(this, {
-        mode: o.mode, density: clamp(Number(o.density) || 5, 0, 10), maxFps: clamp(Number(o.maxFps) || 30, 5, 60),
+        mode: o.mode, density: clamp(finiteOr(o.density, 5), 0, 10), maxFps: clamp(finiteOr(o.maxFps, 30), 5, 60),
         tint: o.tint !== false, opacity: clamp(o.opacity ?? 1, 0, 1), respectReduced: o.respectReduced !== false,
         hoverFade: o.hoverFade !== false,
       });

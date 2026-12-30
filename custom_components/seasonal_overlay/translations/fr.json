@@ -63,5 +63,11 @@
         "name": "Espace pour l'en-tête"
       }
     }
+  },
+  "issues": {
+    "legacy_resource": {
+      "title": "Supprimer l'ancienne ressource Seasonal Overlay",
+      "description": "Une copie de Seasonal Overlay ajoutée à la main figure encore dans les ressources de vos tableaux de bord : {urls}\n\nL'intégration charge maintenant sa propre copie de {file}, vous pouvez donc supprimer l'ancienne entrée. Seasonal Overlay ne la supprime pas pour vous, car vous l'avez ajoutée vous-même.\n\n1. Allez dans **Paramètres → Tableaux de bord**.\n2. Choisissez le menu (⋮) en haut à droite, puis **Ressources**.\n3. Choisissez l'ancienne entrée, puis **Supprimer**.\n\nCe message disparaît au prochain démarrage de Home Assistant."
+    }
   }
 }

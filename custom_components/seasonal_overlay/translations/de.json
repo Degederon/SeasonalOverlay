@@ -63,5 +63,11 @@
         "name": "Platz für die Kopfzeile"
       }
     }
+  },
+  "issues": {
+    "legacy_resource": {
+      "title": "Alte Seasonal-Overlay-Ressource entfernen",
+      "description": "Eine von Hand hinzugefügte Kopie von Seasonal Overlay steht noch in deinen Dashboard-Ressourcen: {urls}\n\nDie Integration lädt jetzt ihre eigene Kopie von {file}, daher kannst du den alten Eintrag entfernen. Seasonal Overlay entfernt ihn nicht selbst, weil du ihn hinzugefügt hast.\n\n1. Gehe zu **Einstellungen → Dashboards**.\n2. Wähle oben rechts das Menü (⋮) und dann **Ressourcen**.\n3. Wähle den alten Eintrag und dann **Löschen**.\n\nDiese Meldung verschwindet beim nächsten Start von Home Assistant."
+    }
   }
 }

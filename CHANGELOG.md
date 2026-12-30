@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.3
+
+#### 🐛 Fixed
+- **Density 0 now turns the falling effects off.** It used to draw the default amount (5), because 0 was treated as "not set". The same fix applies to the frame-rate setting.
+- **Removing the integration and adding it again works without a restart.** The script's address stays served until Home Assistant restarts, and setting up again tried to serve it a second time, which could make setup fail. The integration now remembers that the address is already served, and only redoes the dashboard resource and the page loading. Removing the integration now also stops loading the overlay with every page.
+
+#### 🛡️ Changed
+- **Seasonal Overlay no longer deletes dashboard resources you added yourself.** Earlier versions removed any hand-added `seasonal-overlay.js` or `seasonal-overlay-card.js` entry. Now the integration only creates, updates or removes the resource at its own address (`/seasonal_overlay/seasonal-overlay.js`). If an old hand-added entry is found, it's left alone: a warning in the log and a reminder under **Settings → Repairs** name the entry, so you can remove it yourself. The README's "Moving from the hand-installed version" steps now walk you through that.
+
 ## 1.2.2
 
 #### 🛡️ Hardened

@@ -9,7 +9,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.2.2-6E56CF.svg)](https://github.com/Degederon/SeasonalOverlay/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.3-6E56CF.svg)](https://github.com/Degederon/SeasonalOverlay/blob/main/CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English%20%7C%20Deutsch%20%7C%20Espa%C3%B1ol%20%7C%20Fran%C3%A7ais-2E9E6B.svg)](#languages)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Degederon/SeasonalOverlay/blob/main/LICENSE)
 
@@ -176,7 +176,7 @@ Open **Settings → Devices & services → Seasonal Overlay → Seasonal Overlay
 
 - **Theme:** leave it on **Automatic** to follow the calendar, or pick one.
 - **Mode:** **Border and falling**, **Border only** or **Falling only**.
-- **Density:** 1 is a few flakes, 10 is a blizzard. Borders don't change.
+- **Density:** 1 is a few flakes, 10 is a blizzard, and 0 turns the falling effects off. Borders don't change.
 
 Select **Add to dashboard** on the device page to put these controls on a dashboard.
 
@@ -207,7 +207,7 @@ When it rains outside, Rainy day replaces the seasonal theme; when it snows, Win
 | `switch.seasonal_overlay` | Turns the decorations on or off on every dashboard. |
 | `select.seasonal_overlay_theme` | **Automatic** (follows the calendar) or a fixed theme, or **None**. |
 | `select.seasonal_overlay_mode` | **Border and falling**, **Border only** or **Falling only**. |
-| `number.seasonal_overlay_density` | 0 to 10. How many flakes, leaves or fireworks. |
+| `number.seasonal_overlay_density` | 0 to 10. How many flakes, leaves or fireworks. 0 turns them off. |
 | `number.seasonal_overlay_top_inset` | Space kept clear at the top, in pixels. 56 matches the Home Assistant header; use 0 if your kiosk hides it. |
 | `switch.seasonal_overlay_follow_weather` | Rain or snow outside replaces the seasonal theme. |
 
@@ -341,10 +341,16 @@ The script is in `custom_components/seasonal_overlay/frontend/`.
 
 If you added `seasonal-overlay-card.js` yourself before the integration existed:
 
-1. Install and add the integration (Parts 1 and 2). When it starts, it removes the old `seasonal-overlay-card.js` entry from your dashboard resources, so the overlay only loads once.
-2. If you loaded it with `extra_module_url` in `configuration.yaml`, delete those lines and restart.
-3. Delete `seasonal-overlay-card.js` from `config/www`.
-4. If you created helpers such as `input_boolean.seasonal_overlay`, you can delete them; the integration's own controls replace them.
+1. Remove the old entry from your dashboard resources, so the overlay only loads once:
+   1. Go to **Settings → Dashboards**.
+   2. Select the menu (⋮) in the top right, then **Resources**.
+   3. Select the entry ending in `seasonal-overlay-card.js` (or `seasonal-overlay.js` under `/local/`), then **Delete**.
+
+   Seasonal Overlay doesn't remove it for you, because you added it yourself. Until you do, **Settings → Repairs** shows a reminder that names the old entry.
+2. Install and add the integration (Parts 1 and 2).
+3. If you loaded it with `extra_module_url` in `configuration.yaml`, delete those lines and restart.
+4. Delete `seasonal-overlay-card.js` from `config/www`.
+5. If you created helpers such as `input_boolean.seasonal_overlay`, you can delete them; the integration's own controls replace them.
 5. Refresh as in [Part 3](#part-3-refresh-the-page).
 
 ## Languages

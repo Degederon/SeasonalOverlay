@@ -4,14 +4,19 @@ from __future__ import annotations
 
 DOMAIN = "seasonal_overlay"
 NAME = "Seasonal Overlay"
-VERSION = "1.2.2"
+VERSION = "1.2.3"
 MANUFACTURER = "Degederon"
 
 CARD_FILE = "seasonal-overlay.js"
 CARD_URL = f"/{DOMAIN}/{CARD_FILE}"
-# Earlier hand-installed copies that should be replaced by this integration's file.
-OLD_CARD_FILES = (CARD_FILE, "seasonal-overlay-card.js")
-DATA_FRONTEND = f"{DOMAIN}_frontend_registered"
+# File names of copies people added to their dashboard resources by hand before the
+# integration existed. They are only reported, never changed or removed.
+LEGACY_CARD_FILES = (CARD_FILE, "seasonal-overlay-card.js")
+# Set once the script's address is served. Kept until Home Assistant restarts,
+# because a served address can't be removed or registered a second time.
+DATA_STATIC_PATH = f"{DOMAIN}_static_path_registered"
+# Set while the script is also loaded with every page; cleared when the integration is removed.
+DATA_EXTRA_JS = f"{DOMAIN}_extra_js_added"
 
 CONF_WEATHER_ENTITY = "weather_entity"
 
