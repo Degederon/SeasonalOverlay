@@ -1,5 +1,7 @@
+*.py[cod]
 .DS_Store
-Thumbs.db
-.vscode/
 .idea/
+.vscode/
+Thumbs.db
+__pycache__/
 node_modules/
